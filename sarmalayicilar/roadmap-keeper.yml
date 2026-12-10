@@ -24,6 +24,12 @@ on:
 
 permissions:
   contents: write
+  # Merkezdeki iş `v2`'den beri bu iki okuma iznini de istiyor: kapanan
+  # issue'nun başlığı ve elle tetiklemede PR gövdesi. Çağrılan iş çağıranın
+  # tavanını aşarsa koşu `startup_failure` ile, tek bir job başlamadan ölür;
+  # satırlar burada eksik kalırsa bekçi hata göstermeden durur.
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: roadmap-keeper-${{ github.event.pull_request.number || inputs.pr || github.run_id }}
